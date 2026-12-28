@@ -50,3 +50,26 @@
   82%{transform:translate3d(calc(var(--petal-drift)*1.12 - 14px),86vh,0) rotate(520deg);opacity:.7}
   100%{transform:translate3d(var(--petal-drift),108vh,0) rotate(680deg);opacity:0}
 }
+
+
+/* Summer: soft sunlight glints and a restrained heat shimmer. */
+.summer-atmosphere{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none}
+.summer-sunlight{position:absolute;inset:-12%;opacity:.34;background:radial-gradient(ellipse at 72% 18%,rgba(255,248,190,.55),transparent 24%),radial-gradient(ellipse at 24% 8%,rgba(255,244,177,.3),transparent 27%);mix-blend-mode:screen;animation:sunlight-breathe 7s ease-in-out infinite alternate}
+.summer-haze{position:absolute;left:-8%;right:-8%;bottom:7%;height:24%;opacity:.17;background:linear-gradient(180deg,transparent,rgba(255,239,174,.34) 48%,transparent);filter:blur(13px);transform:skewY(-2deg);animation:heat-shimmer 6s ease-in-out infinite alternate}
+.sun-glint{position:absolute;left:var(--glint-x);top:var(--glint-y);width:var(--glint-size);height:var(--glint-size);border-radius:50%;background:rgba(255,250,204,.95);box-shadow:0 0 8px 2px rgba(255,242,166,.6),0 0 20px 5px rgba(255,235,143,.24);opacity:0;animation:glint-twinkle var(--glint-duration) var(--glint-delay) infinite ease-in-out}
+.sun-glint:nth-child(3){--glint-x:18%;--glint-y:22%;--glint-size:3px;--glint-duration:4.8s;--glint-delay:-1s}
+.sun-glint:nth-child(4){--glint-x:28%;--glint-y:36%;--glint-size:2px;--glint-duration:5.6s;--glint-delay:-3s}
+.sun-glint:nth-child(5){--glint-x:43%;--glint-y:16%;--glint-size:3px;--glint-duration:4.2s;--glint-delay:-2s}
+.sun-glint:nth-child(6){--glint-x:57%;--glint-y:29%;--glint-size:2px;--glint-duration:5.2s;--glint-delay:-4s}
+.sun-glint:nth-child(7){--glint-x:69%;--glint-y:14%;--glint-size:3px;--glint-duration:4.6s;--glint-delay:-1.8s}
+.sun-glint:nth-child(8){--glint-x:82%;--glint-y:31%;--glint-size:2px;--glint-duration:5.8s;--glint-delay:-2.7s}
+.sun-glint:nth-child(9){--glint-x:91%;--glint-y:19%;--glint-size:3px;--glint-duration:4.9s;--glint-delay:-3.6s}
+.sun-glint:nth-child(10){--glint-x:36%;--glint-y:49%;--glint-size:2px;--glint-duration:5.4s;--glint-delay:-.8s}
+.sun-glint:nth-child(11){--glint-x:63%;--glint-y:44%;--glint-size:3px;--glint-duration:4.4s;--glint-delay:-2.2s}
+.sun-glint:nth-child(12){--glint-x:76%;--glint-y:55%;--glint-size:2px;--glint-duration:5.7s;--glint-delay:-4.1s}
+.sun-glint:nth-child(13){--glint-x:12%;--glint-y:57%;--glint-size:2px;--glint-duration:5s;--glint-delay:-3.2s}
+.sun-glint:nth-child(14){--glint-x:51%;--glint-y:63%;--glint-size:2px;--glint-duration:4.7s;--glint-delay:-1.5s}
+@keyframes glint-twinkle{0%,100%{opacity:0;transform:scale(.55)}35%{opacity:.72;transform:scale(1.15)}58%{opacity:.18;transform:scale(.8)}}
+@keyframes sunlight-breathe{from{opacity:.2;transform:translate3d(-1%,0,0) scale(1)}to{opacity:.42;transform:translate3d(1%,1%,0) scale(1.04)}}
+@keyframes heat-shimmer{from{transform:translate3d(-1%,0,0) skewY(-2deg) scaleY(.94)}to{transform:translate3d(1%, -5px,0) skewY(2deg) scaleY(1.08)}}
+@media(prefers-reduced-motion:reduce){.summer-sunlight,.summer-haze,.sun-glint{animation:none}.sun-glint{opacity:.22}}
