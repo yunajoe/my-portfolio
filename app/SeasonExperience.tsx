@@ -25,6 +25,15 @@ const change=(event:Event)=>{const next=(event as CustomEvent<number>).detail;if
 canvas.addEventListener("seasonchange",change);const observer=new ResizeObserver(()=>{if(textures.every(Boolean))draw(performance.now());});observer.observe(canvas);
 return()=>{dead=true;cancelAnimationFrame(raf);observer.disconnect();canvas.removeEventListener("seasonchange",change);images.forEach(i=>i.onload=null);textures.forEach(t=>{if(t)gl.deleteTexture(t);});gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
 },[]);
-const choose=(index:number)=>{if(index===selected.current)return;selected.current=index;setActive(index);canvasRef.current?.dispatchEvent(new CustomEvent("seasonchange",{detail:index}));};
-return <main className="season-page"><header className="season-header"><a className="season-wordmark" href="#home"><span className="wordmark-mark">✳</span> FOUR SEASONS</a><span className="header-note">A little world, in four moods</span></header><section className="season-hero" id="home"><div className="season-art" style={{backgroundImage:"url('"+seasons[active].src+"')"}}><canvas ref={canvasRef} className={"season-canvas"+(ready?" is-ready":"")}/><div className="art-grain"/><div className="hero-copy"><p className="eyebrow">THE BEAUTY OF CHANGE</p><h1>Every season<br/>has a story.</h1><p className="hero-subtitle">{seasons[active].caption}</p></div><div className="hero-index"><span>0{active+1}</span><span className="index-line"/><span>04</span></div><span className="art-caption">A JOURNEY THROUGH THE YEAR</span></div></section><footer className="season-footer"><div className="footer-intro"><span className="footer-kicker">SELECT A SEASON</span><span className="footer-description">Let the scenery take you somewhere.</span></div><nav className="season-nav" aria-label="Choose a season">{seasons.map((s,i)=><button key={s.name} className={"season-tab"+(active===i?" active":"")} onClick={()=>choose(i)} aria-pressed={active===i} style={{"--season-accent":s.accent} as React.CSSProperties}><span className="tab-number">0{i+1}</span><span className="tab-label">{s.name}</span><span className="tab-indicator"/></button>)}</nav><span className="footer-year">© 2026 · FOUR SEASONS</span></footer></main>;
+useEffect(()=>{
+if(!ready)return;
+const timer=window.setInterval(()=>{
+const next=(selected.current+1)%seasons.length;
+selected.current=next;
+setActive(next);
+canvasRef.current?.dispatchEvent(new CustomEvent("seasonchange",{detail:next}));
+},3000);
+return()=>window.clearInterval(timer);
+},[ready]);
+return <main className="season-page"><header className="season-header"><a className="season-wordmark" href="#home"><span className="wordmark-mark">✳</span> FOUR SEASONS</a><span className="header-note">A little world, in four moods</span></header><section className="season-hero" id="home"><div className="season-art" style={{backgroundImage:"url('"+seasons[active].src+"')"}}><canvas ref={canvasRef} className={"season-canvas"+(ready?" is-ready":"")}/><div className="art-grain"/><div className="hero-copy"><p className="eyebrow">THE BEAUTY OF CHANGE</p><h1>Every season<br/>has a story.</h1><p className="hero-subtitle">{seasons[active].caption}</p></div><div className="hero-index"><span>0{active+1}</span><span className="index-line"/><span>04</span></div><span className="art-caption">A JOURNEY THROUGH THE YEAR</span></div></section></main>;
 }
