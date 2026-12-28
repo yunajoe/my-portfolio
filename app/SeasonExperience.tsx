@@ -193,12 +193,6 @@ export default function SeasonExperience() {
   }, [ready]);
   return (
     <main className="season-page">
-      <header className="season-header">
-        <a className="season-wordmark" href="#home">
-          <span className="wordmark-mark">✳</span> FOUR SEASONS
-        </a>
-        <span className="header-note">A little world, in four moods</span>
-      </header>
       <section className="season-hero" id="home">
         <div
           className="season-art"
