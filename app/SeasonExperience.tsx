@@ -225,6 +225,16 @@ export default function SeasonExperience() {
               ))}
             </div>
           )}
+          {active === 3 && (
+            <div className="winter-snow" aria-hidden="true">
+              {Array.from({ length: 24 }, (_, index) => (
+                <span key={index} className="snowflake" />
+              ))}
+              {Array.from({ length: 8 }, (_, index) => (
+                <span key={index} className="snow-glint" />
+              ))}
+            </div>
+          )}
           <div className="art-grain" />
         </div>
       </section>
