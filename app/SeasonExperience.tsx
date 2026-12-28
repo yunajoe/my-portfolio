@@ -202,6 +202,13 @@ export default function SeasonExperience() {
             ref={canvasRef}
             className={"season-canvas" + (ready ? " is-ready" : "")}
           />
+          {active === 0 && (
+            <div className="cherry-petals" aria-hidden="true">
+              {Array.from({ length: 18 }, (_, index) => (
+                <span key={index} className="cherry-petal" />
+              ))}
+            </div>
+          )}
           <div className="art-grain" />
         </div>
       </section>
