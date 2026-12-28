@@ -73,3 +73,34 @@
 @keyframes sunlight-breathe{from{opacity:.2;transform:translate3d(-1%,0,0) scale(1)}to{opacity:.42;transform:translate3d(1%,1%,0) scale(1.04)}}
 @keyframes heat-shimmer{from{transform:translate3d(-1%,0,0) skewY(-2deg) scaleY(.94)}to{transform:translate3d(1%, -5px,0) skewY(2deg) scaleY(1.08)}}
 @media(prefers-reduced-motion:reduce){.summer-sunlight,.summer-haze,.sun-glint{animation:none}.sun-glint{opacity:.22}}
+
+
+/* Autumn: warm leaves drift diagonally in a gentle, changing breeze. */
+.autumn-leaves{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none}
+.autumn-leaf{position:absolute;top:var(--leaf-top);left:var(--leaf-left);width:13px;height:18px;border-radius:2px 85% 2px 85%;background:linear-gradient(145deg,var(--leaf-light),var(--leaf-color));box-shadow:0 1px 4px rgba(77,43,20,.16);opacity:0;transform-origin:50% 50%;animation:autumn-drift var(--leaf-duration) var(--leaf-delay) infinite ease-in-out}
+.autumn-leaf:nth-child(1){--leaf-left:8%;--leaf-top:16%;--leaf-color:#c75a2c;--leaf-light:#f2a45b;--leaf-duration:10s;--leaf-delay:-2s;--leaf-wind:74px}
+.autumn-leaf:nth-child(2){--leaf-left:17%;--leaf-top:25%;--leaf-color:#d98b32;--leaf-light:#f6c66c;--leaf-duration:12s;--leaf-delay:-7s;--leaf-wind:108px}
+.autumn-leaf:nth-child(3){--leaf-left:25%;--leaf-top:12%;--leaf-color:#a94327;--leaf-light:#e77d3d;--leaf-duration:11s;--leaf-delay:-4s;--leaf-wind:86px}
+.autumn-leaf:nth-child(4){--leaf-left:34%;--leaf-top:30%;--leaf-color:#d2a13c;--leaf-light:#f4d17b;--leaf-duration:13s;--leaf-delay:-9s;--leaf-wind:122px}
+.autumn-leaf:nth-child(5){--leaf-left:43%;--leaf-top:19%;--leaf-color:#bd512c;--leaf-light:#ee9a50;--leaf-duration:10.5s;--leaf-delay:-5s;--leaf-wind:66px}
+.autumn-leaf:nth-child(6){--leaf-left:54%;--leaf-top:11%;--leaf-color:#d18a2f;--leaf-light:#f5c56a;--leaf-duration:12.5s;--leaf-delay:-1s;--leaf-wind:96px}
+.autumn-leaf:nth-child(7){--leaf-left:63%;--leaf-top:27%;--leaf-color:#a94327;--leaf-light:#e77d3d;--leaf-duration:11.5s;--leaf-delay:-8s;--leaf-wind:118px}
+.autumn-leaf:nth-child(8){--leaf-left:72%;--leaf-top:15%;--leaf-color:#d98b32;--leaf-light:#f6c66c;--leaf-duration:13.5s;--leaf-delay:-3s;--leaf-wind:78px}
+.autumn-leaf:nth-child(9){--leaf-left:82%;--leaf-top:23%;--leaf-color:#c75a2c;--leaf-light:#f2a45b;--leaf-duration:10.8s;--leaf-delay:-6s;--leaf-wind:104px}
+.autumn-leaf:nth-child(10){--leaf-left:91%;--leaf-top:13%;--leaf-color:#d2a13c;--leaf-light:#f4d17b;--leaf-duration:12.8s;--leaf-delay:-10s;--leaf-wind:88px}
+.autumn-leaf:nth-child(11){--leaf-left:13%;--leaf-top:37%;--leaf-color:#b84b2b;--leaf-light:#e98b49;--leaf-duration:14s;--leaf-delay:-11s;--leaf-wind:112px}
+.autumn-leaf:nth-child(12){--leaf-left:31%;--leaf-top:39%;--leaf-color:#d18a2f;--leaf-light:#f5c56a;--leaf-duration:12s;--leaf-delay:-6s;--leaf-wind:82px}
+.autumn-leaf:nth-child(13){--leaf-left:58%;--leaf-top:35%;--leaf-color:#c75a2c;--leaf-light:#f2a45b;--leaf-duration:14.5s;--leaf-delay:-12s;--leaf-wind:126px}
+.autumn-leaf:nth-child(14){--leaf-left:76%;--leaf-top:38%;--leaf-color:#a94327;--leaf-light:#e77d3d;--leaf-duration:11.8s;--leaf-delay:-4s;--leaf-wind:92px}
+.autumn-leaf:nth-child(15){--leaf-left:88%;--leaf-top:34%;--leaf-color:#d98b32;--leaf-light:#f6c66c;--leaf-duration:13s;--leaf-delay:-9s;--leaf-wind:116px}
+.autumn-leaf:nth-child(16){--leaf-left:48%;--leaf-top:42%;--leaf-color:#bd512c;--leaf-light:#ee9a50;--leaf-duration:15s;--leaf-delay:-13s;--leaf-wind:72px}
+@keyframes autumn-drift{
+  0%{transform:translate3d(0,-2vh,0) rotate(-18deg);opacity:0}
+  8%{opacity:.92}
+  24%{transform:translate3d(calc(var(--leaf-wind)*.45),17vh,0) rotate(115deg);opacity:.95}
+  46%{transform:translate3d(calc(var(--leaf-wind)*-.12),39vh,0) rotate(255deg);opacity:.88}
+  68%{transform:translate3d(calc(var(--leaf-wind)*.82),66vh,0) rotate(410deg);opacity:.82}
+  84%{transform:translate3d(calc(var(--leaf-wind)*.38),86vh,0) rotate(535deg);opacity:.68}
+  100%{transform:translate3d(var(--leaf-wind),112vh,0) rotate(700deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.autumn-leaf{animation:none;display:none}}
