@@ -35,5 +35,5 @@ canvasRef.current?.dispatchEvent(new CustomEvent("seasonchange",{detail:next}));
 },3000);
 return()=>window.clearInterval(timer);
 },[ready]);
-return <main className="season-page"><header className="season-header"><a className="season-wordmark" href="#home"><span className="wordmark-mark">✳</span> FOUR SEASONS</a><span className="header-note">A little world, in four moods</span></header><section className="season-hero" id="home"><div className="season-art" style={{backgroundImage:"url('"+seasons[active].src+"')"}}><canvas ref={canvasRef} className={"season-canvas"+(ready?" is-ready":"")}/><div className="art-grain"/><div className="hero-index"><span>0{active+1}</span><span className="index-line"/><span>04</span></div><span className="art-caption">A JOURNEY THROUGH THE YEAR</span></div></section></main>;
+return <main className="season-page"><header className="season-header"><a className="season-wordmark" href="#home"><span className="wordmark-mark">✳</span> FOUR SEASONS</a><span className="header-note">A little world, in four moods</span></header><section className="season-hero" id="home"><div className="season-art" style={{backgroundImage:"url('"+seasons[active].src+"')"}}><canvas ref={canvasRef} className={"season-canvas"+(ready?" is-ready":"")}/><div className="art-grain"/></div></section></main>;
 }
