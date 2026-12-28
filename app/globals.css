@@ -38,3 +38,15 @@
 .cherry-petal:nth-child(17){--petal-left:31%;--petal-top:37%;--petal-duration:11s;--petal-delay:-8.5s;--petal-drift:60px}
 .cherry-petal:nth-child(18){--petal-left:69%;--petal-top:34%;--petal-duration:11.5s;--petal-delay:-10s;--petal-drift:-56px}
 @keyframes cherry-branch-fall{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}7%{opacity:.9}28%{transform:translate3d(calc(var(--petal-drift)*.55),24vh,0) rotate(155deg);opacity:.95}62%{transform:translate3d(calc(var(--petal-drift)*-.35),59vh,0) rotate(360deg);opacity:.8}100%{transform:translate3d(var(--petal-drift),108vh,0) rotate(590deg);opacity:0}}
+
+
+/* A gentle diagonal breeze gives each petal a drifting, irregular path. */
+@keyframes cherry-branch-fall{
+  0%{transform:translate3d(0,0,0) rotate(-12deg);opacity:0}
+  7%{opacity:.9}
+  22%{transform:translate3d(calc(var(--petal-drift)*.28 + 22px),18vh,0) rotate(105deg);opacity:.95}
+  43%{transform:translate3d(calc(var(--petal-drift)*.82 - 18px),39vh,0) rotate(245deg);opacity:.9}
+  64%{transform:translate3d(calc(var(--petal-drift)*.42 + 26px),65vh,0) rotate(390deg);opacity:.82}
+  82%{transform:translate3d(calc(var(--petal-drift)*1.12 - 14px),86vh,0) rotate(520deg);opacity:.7}
+  100%{transform:translate3d(var(--petal-drift),108vh,0) rotate(680deg);opacity:0}
+}
