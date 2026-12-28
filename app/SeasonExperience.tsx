@@ -209,6 +209,15 @@ export default function SeasonExperience() {
               ))}
             </div>
           )}
+          {active === 1 && (
+            <div className="summer-atmosphere" aria-hidden="true">
+              <div className="summer-sunlight" />
+              <div className="summer-haze" />
+              {Array.from({ length: 12 }, (_, index) => (
+                <span key={index} className="sun-glint" />
+              ))}
+            </div>
+          )}
           <div className="art-grain" />
         </div>
       </section>
