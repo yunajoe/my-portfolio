@@ -1,0 +1,27 @@
+"use client";
+import {useEffect,useRef,useState} from "react";
+const base=process.env.NODE_ENV==="production"?"/my-portfolio":"";
+const seasons=[
+{name:"Spring",caption:"A season of beginnings",src:base+"/images/spring_illustration.webp",accent:"#e9a9a2"},
+{name:"Summer",caption:"Chasing the sunlight",src:base+"/images/summer_illustration.webp",accent:"#e8c56d"},
+{name:"Autumn",caption:"Where the world turns gold",src:base+"/images/autumn_illustration.webp",accent:"#c77d4c"},
+{name:"Winter",caption:"A quiet kind of wonder",src:base+"/images/winter_illustration.webp",accent:"#a9c7d8"}];
+export default function SeasonExperience(){
+const canvasRef=useRef<HTMLCanvasElement>(null);const [active,setActive]=useState(0);const [ready,setReady]=useState(false);
+useEffect(()=>{
+const canvas=canvasRef.current;const gl=canvas?.getContext("webgl",{alpha:false,antialias:true});if(!canvas||!gl)return;
+const vs=gl.createShader(gl.VERTEX_SHADER),fs=gl.createShader(gl.FRAGMENT_SHADER);if(!vs||!fs)return;
+gl.shaderSource(vs,"attribute vec2 p;varying vec2 uv;void main(){uv=(p+1.0)*0.5;uv.y=1.0-uv.y;gl_Position=vec4(p,0.,1.);}");
+gl.shaderSource(fs,"precision mediump float;varying vec2 uv;uniform sampler2D tex;void main(){gl_FragColor=texture2D(tex,uv);}");
+gl.compileShader(vs);gl.compileShader(fs);if(!gl.getShaderParameter(vs,gl.COMPILE_STATUS)||!gl.getShaderParameter(fs,gl.COMPILE_STATUS))return;
+const program=gl.createProgram();if(!program)return;gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+const buffer=gl.createBuffer();if(!buffer)return;gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(program,"p"),sampler=gl.getUniformLocation(program,"tex");const textures:(WebGLTexture|null)[]=[null,null,null,null];let loaded=0,dead=false;
+const draw=(index:number)=>{if(dead||textures.some(t=>!t))return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,textures[index]);gl.uniform1i(sampler,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
+const images=seasons.map((s,i)=>{const image=new Image();image.onload=()=>{if(dead)return;const texture=gl.createTexture();if(!texture)return;gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);textures[i]=texture;loaded++;if(loaded===4){setReady(true);draw(active);}};image.src=s.src;return image;});
+const onChange=(e:Event)=>draw((e as CustomEvent<number>).detail);canvas.addEventListener("seasonchange",onChange);const observer=new ResizeObserver(()=>draw(active));observer.observe(canvas);
+return()=>{dead=true;observer.disconnect();canvas.removeEventListener("seasonchange",onChange);images.forEach(i=>i.onload=null);textures.forEach(t=>{if(t)gl.deleteTexture(t);});gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+},[active]);
+const choose=(i:number)=>{setActive(i);canvasRef.current?.dispatchEvent(new CustomEvent("seasonchange",{detail:i}));};
+return <main className="season-page"><header className="season-header"><a className="season-wordmark" href="#home"><span className="wordmark-mark">✳</span> FOUR SEASONS</a><span className="header-note">A little world, in four moods</span></header><section className="season-hero" id="home"><div className="season-art" style={{backgroundImage:"url('"+seasons[active].src+"')"}}><canvas ref={canvasRef} className={"season-canvas"+(ready?" is-ready":"")}/><div className="art-grain"/><div className="hero-copy"><p className="eyebrow">THE BEAUTY OF CHANGE</p><h1>Every season<br/>has a story.</h1><p className="hero-subtitle">{seasons[active].caption}</p></div><div className="hero-index"><span>0{active+1}</span><span className="index-line"/><span>04</span></div><span className="art-caption">A JOURNEY THROUGH THE YEAR</span></div></section><footer className="season-footer"><div className="footer-intro"><span className="footer-kicker">SELECT A SEASON</span><span className="footer-description">Let the scenery take you somewhere.</span></div><nav className="season-nav" aria-label="Choose a season">{seasons.map((s,i)=><button key={s.name} className={"season-tab"+(active===i?" active":"")} onClick={()=>choose(i)} aria-pressed={active===i} style={{"--season-accent":s.accent} as React.CSSProperties}><span className="tab-number">0{i+1}</span><span className="tab-label">{s.name}</span><span className="tab-indicator"/></button>)}</nav><span className="footer-year">© 2026 · FOUR SEASONS</span></footer></main>;
+}
