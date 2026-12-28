@@ -1,26 +1,11 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+:root{color-scheme:light;--ink:#292923;--muted:#89877f;--paper:#f5f3ed}*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.season-page{min-height:100svh;padding:0 clamp(20px,5vw,76px);display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.7),transparent 62%),var(--paper)}
+.season-header,.season-footer{width:100%;max-width:1600px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between}.season-header{height:82px;flex:0 0 auto}.season-wordmark{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.2em}.wordmark-mark{font-size:22px}.header-note,.footer-year{color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.season-hero{width:100%;max-width:1600px;margin:0 auto;flex:1;min-height:440px;display:flex;align-items:center;justify-content:center;padding:12px 0 28px}.season-art{position:relative;isolation:isolate;width:100%;height:min(68vh,690px);min-height:440px;overflow:hidden;background-size:cover;background-position:center;background-color:#c9c7b8;box-shadow:0 24px 70px rgba(55,48,34,.12)}
+.season-art:after{position:absolute;z-index:1;inset:0;content:"";pointer-events:none;background:linear-gradient(90deg,rgba(20,26,23,.44),rgba(20,26,23,.14) 46%,transparent 76%),linear-gradient(0deg,rgba(20,26,23,.18),transparent 28%)}
+.season-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 700ms ease}.season-canvas.is-ready{opacity:1}.art-grain{position:absolute;z-index:2;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.hero-copy{position:absolute;z-index:3;left:clamp(28px,8vw,120px);top:50%;width:min(560px,75%);color:#fffdf6;transform:translateY(-50%);pointer-events:none}.eyebrow,.footer-kicker{margin:0 0 22px;font-size:9px;font-weight:700;letter-spacing:.28em}.hero-copy h1{margin:0;font-family:Georgia,serif;font-size:clamp(48px,7.4vw,104px);font-weight:400;line-height:.98;letter-spacing:-.055em}.hero-subtitle{margin:25px 0 0;font-family:Georgia,serif;font-size:clamp(14px,1.5vw,19px);font-style:italic}
+.hero-index{position:absolute;z-index:3;right:clamp(22px,4vw,60px);bottom:42px;display:flex;align-items:center;gap:12px;color:#fffdf6;font-family:Georgia,serif;font-size:13px}.index-line{width:46px;height:1px;background:rgba(255,253,246,.7)}.art-caption{position:absolute;z-index:3;left:clamp(28px,8vw,120px);bottom:42px;color:rgba(255,253,246,.8);font-size:8px;letter-spacing:.24em}
+.season-footer{min-height:116px;gap:32px;flex:0 0 auto}.footer-intro{display:flex;flex-direction:column;gap:8px;min-width:190px}.footer-kicker{margin:0;color:var(--ink);font-size:8px}.footer-description{color:var(--muted);font-family:Georgia,serif;font-size:12px;font-style:italic}.season-nav{display:flex;align-items:stretch;gap:clamp(14px,3vw,46px);align-self:stretch}.season-tab{position:relative;min-width:76px;padding:24px 0 20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;border:0;background:transparent;color:#aaa79e;cursor:pointer;transition:color 250ms ease}.season-tab:hover,.season-tab.active{color:var(--ink)}.tab-number{font-size:8px;letter-spacing:.12em}.tab-label{font-family:Georgia,serif;font-size:17px;font-style:italic}.tab-indicator{position:absolute;right:0;bottom:0;left:0;height:2px;background:var(--season-accent);transform:scaleX(0);transform-origin:left;transition:transform 350ms ease}.season-tab.active .tab-indicator{transform:scaleX(1)}.footer-year{white-space:nowrap;font-size:8px}
+@media(max-width:760px){.season-page{min-height:100svh;padding-inline:16px}.season-header{height:64px}.header-note{font-size:8px;letter-spacing:.08em}.season-hero{min-height:0;padding:8px 0 18px}.season-art{height:min(66svh,620px);min-height:440px}.hero-copy{left:26px;width:calc(100% - 52px)}.hero-copy h1{font-size:clamp(48px,12vw,76px)}.art-caption{left:26px;bottom:28px;font-size:7px}.hero-index{right:24px;bottom:27px}.season-footer{min-height:120px;flex-wrap:wrap;gap:0 12px;padding-bottom:12px}.footer-intro,.footer-year{display:none}.season-nav{width:100%;justify-content:space-between;gap:10px}.season-tab{min-width:0;flex:1;padding:18px 0 14px}.tab-label{font-size:16px}}@media(max-width:380px){.season-page{padding-inline:12px}.header-note{max-width:130px;text-align:right}.season-art{min-height:410px}.hero-copy h1{font-size:46px}.tab-label{font-size:14px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
